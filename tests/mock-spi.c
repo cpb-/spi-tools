@@ -76,6 +76,10 @@ int ioctl(int fd, unsigned long request, ...)
 	}
 }
 
+/* 32-bit glibc builds with _TIME_BITS=64 redirect ioctl() here. */
+int __ioctl_time64(int fd, unsigned long request, ...)
+	__attribute__((alias("ioctl")));
+
 ssize_t read(int fd, void *buffer, size_t count)
 {
 	static int calls;
